@@ -125,7 +125,8 @@ class MarkdownEditorProvider {
           await vscode.commands.executeCommand(
             "vscode.openWith",
             document.uri,
-            "default"
+            "default",
+            vscode.ViewColumn.Beside
           );
           break;
         }

@@ -2,7 +2,7 @@
   "name": "antigravity-persian",
   "displayName": "Antigravity Persian & RTL",
   "description": "پشتیبانی هوشمند از راست‌به‌چپ (RTL)، فونت وزیرمتن و Markdown Live Preview سبک Obsidian در Antigravity IDE و VS Code",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "publisher": "abeh995",
   "license": "MIT",
   "repository": {
@@ -46,6 +46,9 @@
         "selector": [
           {
             "filenamePattern": "*.md"
+          },
+          {
+            "filenamePattern": "*.markdown"
           }
         ],
         "priority": "default"
@@ -99,12 +102,12 @@
       "editor/title": [
         {
           "command": "antigravityPersian.openMarkdownViewer",
-          "when": "resourceExtname == .md && activeCustomEditorId != antigravityPersian.markdownViewer",
+          "when": "(resourceExtname == .md || resourceExtname == .markdown) && activeCustomEditorId != antigravityPersian.markdownViewer",
           "group": "navigation"
         },
         {
           "command": "antigravityPersian.openMarkdownSource",
-          "when": "resourceExtname == .md && activeCustomEditorId == antigravityPersian.markdownViewer",
+          "when": "(resourceExtname == .md || resourceExtname == .markdown) && activeCustomEditorId == antigravityPersian.markdownViewer",
           "group": "navigation"
         }
       ]
@@ -136,6 +139,11 @@
           "type": "boolean",
           "default": true,
           "description": "اعمال فونت وزیرمتن به تمامی بخش‌های محیط IDE (فایل‌ها، تب‌ها، منوها، کامنت‌های ادیتور کد و نوتیفیکیشن‌ها)."
+        },
+        "antigravityPersian.defaultMarkdownViewer": {
+          "type": "boolean",
+          "default": true,
+          "description": "باز کردن پیش‌فرض فایل‌های Markdown (*.md و *.markdown) با Persian Markdown Viewer به جای ادیتور کد."
         },
         "antigravityPersian.customCss": {
           "type": "string",

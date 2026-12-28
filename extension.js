@@ -20,6 +20,7 @@ function getConfig() {
     enableWorkbench: cfg.get("enableWorkbench", true),
     enableNotifications: cfg.get("enableNotifications", true),
     enableNotificationSound: cfg.get("enableNotificationSound", true),
+    defaultMarkdownViewer: cfg.get("defaultMarkdownViewer", true),
     customCss: cfg.get("customCss", ""),
     customJs: cfg.get("customJs", ""),
   };
@@ -73,10 +74,40 @@ function log(msg) {
   }
 }
 
+const MARKDOWN_PATTERNS = ["*.md", "*.markdown"];
+
+async function syncDefaultMarkdownViewerAssociation(enabled) {
+  try {
+    const workbenchCfg = vscode.workspace.getConfiguration("workbench");
+    const current = workbenchCfg.get("editorAssociations") || {};
+    const next = { ...current };
+    let changed = false;
+
+    for (const pattern of MARKDOWN_PATTERNS) {
+      if (enabled) {
+        if (next[pattern] !== MarkdownEditorProvider.viewType) {
+          next[pattern] = MarkdownEditorProvider.viewType;
+          changed = true;
+        }
+      } else if (next[pattern] === MarkdownEditorProvider.viewType) {
+        delete next[pattern];
+        changed = true;
+      }
+    }
+
+    if (changed) {
+      await workbenchCfg.update("editorAssociations", next, vscode.ConfigurationTarget.Global);
+      log(`Updated workbench.editorAssociations (defaultMarkdownViewer=${enabled}).`);
+    }
+  } catch (err) {
+    log(`Failed to sync workbench.editorAssociations: ${err.message}`);
+  }
+}
+
 function activate(context) {
   outputChannel = vscode.window.createOutputChannel("Antigravity Persian");
   context.subscriptions.push(outputChannel);
-  log("Activating Antigravity Persian extension v1.0.0...");
+  log("Activating Antigravity Persian extension v1.1.1...");
 
   statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);
   statusBarItem.command = "antigravityPersian.toggleRtl";
@@ -107,6 +138,17 @@ function activate(context) {
   );
 
   const initialOptions = getConfig();
+  syncDefaultMarkdownViewerAssociation(initialOptions.defaultMarkdownViewer);
+  context.subscriptions.push(
+    vscode.workspace.onDidChangeConfiguration((e) => {
+      if (e.affectsConfiguration("antigravityPersian.defaultMarkdownViewer")) {
+        const enabled = vscode.workspace
+          .getConfiguration("antigravityPersian")
+          .get("defaultMarkdownViewer", true);
+        syncDefaultMarkdownViewerAssociation(enabled);
+      }
+    })
+  );
   cdpClient.setNotificationsEnabled(initialOptions.enableNotifications, initialOptions.enableNotificationSound);
   cdpClient.start(initialOptions);
   updateStatusBar(initialOptions.enableRtl);
@@ -213,7 +255,12 @@ function activate(context) {
     vscode.commands.registerCommand("antigravityPersian.openMarkdownSource", async (uri) => {
       const targetUri = uri || vscode.window.activeTextEditor?.document.uri;
       if (targetUri) {
-        await vscode.commands.executeCommand("vscode.openWith", targetUri, "default");
+        await vscode.commands.executeCommand(
+          "vscode.openWith",
+          targetUri,
+          "default",
+          vscode.ViewColumn.Beside
+        );
       }
     })
   );
