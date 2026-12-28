@@ -1,0 +1,205 @@
+/* =========================================================================
+   Antigravity Persian & RTL Chat Styles
+   Injected into Chat Webview Targets
+   ========================================================================= */
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('vscode-file://vscode-app/home/abolfazl/.antigravity-ide/extensions/antigravity-persian-1.0.0/fonts/Vazirmatn.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+200C, U+200D;
+}
+
+/* Base Persian RTL class applied by Observer */
+.persian-rtl,
+[data-persian-rtl="true"] {
+  direction: rtl !important;
+  text-align: right !important;
+  font-family: 'Vazirmatn', var(--vscode-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif) !important;
+  unicode-bidi: isolate !important;
+}
+
+/* Ensure code blocks and inline code stay strictly LTR */
+pre,
+code,
+kbd,
+samp,
+.code-block,
+.code-block *,
+.terminal-output,
+[data-lang],
+.monaco-editor,
+.monaco-editor * {
+  direction: ltr !important;
+  text-align: left !important;
+  font-family: var(--vscode-editor-font-family, monospace) !important;
+  unicode-bidi: isolate !important;
+}
+
+/* RTL Lists adjustments */
+ol.persian-rtl-list,
+ul.persian-rtl-list,
+[data-persian-rtl-list="true"],
+ol.persian-rtl,
+ul.persian-rtl,
+[data-persian-rtl="true"] ol,
+[data-persian-rtl="true"] ul {
+  direction: rtl !important;
+  padding-right: 1.5rem !important;
+  padding-left: 0 !important;
+}
+
+/* Keep pure-English items inside a Persian list aligned with right-side bullets,
+   while isolating their inline text direction as LTR */
+ol.persian-rtl-list > li:not(.persian-rtl),
+ul.persian-rtl-list > li:not(.persian-rtl),
+ol.persian-rtl-list > li:not(.persian-rtl) > p:not(.persian-rtl),
+ul.persian-rtl-list > li:not(.persian-rtl) > p:not(.persian-rtl) {
+  unicode-bidi: plaintext !important;
+  text-align: right !important;
+}
+
+/* RTL Blockquote adjustments */
+blockquote.persian-rtl,
+[data-persian-rtl="true"] blockquote {
+  border-right: 3px solid var(--vscode-textBlockQuote-border, #0078d4) !important;
+  border-left: none !important;
+  padding-right: 1rem !important;
+  padding-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Inputs and textareas */
+textarea.persian-rtl,
+input[type="text"].persian-rtl,
+input[type="search"].persian-rtl,
+[contenteditable="true"].persian-rtl {
+  direction: rtl !important;
+  text-align: right !important;
+  font-family: 'Vazirmatn', var(--vscode-font-family, sans-serif) !important;
+}
+
+/* Table support */
+table.persian-rtl th,
+table.persian-rtl td,
+[data-persian-rtl="true"] table th,
+[data-persian-rtl="true"] table td {
+  text-align: right !important;
+}
+
+/* =========================================================================
+   Turn Cards: Numbered cards for Antigravity Conversation Turns (Pure CSS)
+   ========================================================================= */
+
+/* Ensure turn navigator is always visible and interactive across all chat widths */
+[data-testid="conversation-navigator"],
+nav[aria-label="Conversation turns"] {
+  visibility: visible !important;
+  pointer-events: auto !important;
+  opacity: 1 !important;
+  left: 6px !important;
+  z-index: 50 !important;
+}
+
+[data-testid="conversation-navigator"] *,
+nav[aria-label="Conversation turns"] * {
+  pointer-events: auto !important;
+}
+
+/* Reset counter on turn list */
+[data-testid="conversation-navigator"] ol,
+nav[aria-label="Conversation turns"] ol {
+  counter-reset: agy-turn-step !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 6px 2px !important;
+  background: rgba(30, 30, 30, 0.6) !important;
+  backdrop-filter: blur(8px) !important;
+  border-radius: 6px !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35) !important;
+  opacity: 1 !important;
+}
+
+[data-testid="conversation-navigator"] li,
+nav[aria-label="Conversation turns"] li {
+  height: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Transform dots into numbered cards */
+[data-testid="conversation-navigator"] .group\/dot,
+nav[aria-label="Conversation turns"] .group\/dot {
+  counter-increment: agy-turn-step !important;
+  position: relative !important;
+  width: 22px !important;
+  height: 20px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 4px !important;
+  transition: transform 0.15s ease, z-index 0.05s ease !important;
+  cursor: pointer !important;
+  opacity: 1 !important;
+}
+
+/* Numbered card styling via CSS pseudo-element */
+[data-testid="conversation-navigator"] .group\/dot::before,
+nav[aria-label="Conversation turns"] .group\/dot::before {
+  content: counter(agy-turn-step);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 18px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: 'Vazirmatn', var(--vscode-font-family, monospace) !important;
+  background-color: #4a4a4a !important;
+  color: #ffffff !important;
+  border: 1px solid #666666 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Hide the default small circle dot */
+[data-testid="conversation-navigator"] .group\/dot > span,
+nav[aria-label="Conversation turns"] .group\/dot > span {
+  display: none !important;
+}
+
+/* Hover state: Elevated z-index and highlight */
+[data-testid="conversation-navigator"] .group\/dot:hover,
+nav[aria-label="Conversation turns"] .group\/dot:hover {
+  z-index: 9999 !important;
+  opacity: 1 !important;
+}
+
+[data-testid="conversation-navigator"] .group\/dot:hover::before,
+nav[aria-label="Conversation turns"] .group\/dot:hover::before {
+  transform: scale(1.25);
+  background-color: #0078d4 !important;
+  color: #ffffff !important;
+  border-color: #0098ff !important;
+  box-shadow: 0 2px 10px rgba(0, 120, 212, 0.6) !important;
+}
+
+/* =========================================================================
+   Horizontal Scroll Toggle (Applied when body has .agy-horizontal-scroll-enabled)
+   ========================================================================= */
+
+body.agy-horizontal-scroll-enabled .agy-sheet,
+body.agy-horizontal-scroll-enabled [data-testid="sidebar-split"] > div:last-child {
+  overflow-x: auto !important;
+}
+
+body.agy-horizontal-scroll-enabled .relative.flex.w-full.h-full.outline-none {
+  min-width: max-content !important;
+}

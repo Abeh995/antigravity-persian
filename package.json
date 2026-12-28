@@ -1,0 +1,163 @@
+{
+  "name": "antigravity-persian",
+  "displayName": "Antigravity Persian & RTL",
+  "description": "پشتیبانی هوشمند از راست‌به‌چپ (RTL)، فونت وزیرمتن و Markdown Live Preview سبک Obsidian در Antigravity IDE و VS Code",
+  "version": "1.1.0",
+  "publisher": "abeh995",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Abeh995/antigravity-persian.git"
+  },
+  "homepage": "https://github.com/Abeh995/antigravity-persian#readme",
+  "bugs": {
+    "url": "https://github.com/Abeh995/antigravity-persian/issues"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Themes"
+  ],
+  "keywords": [
+    "persian",
+    "farsi",
+    "rtl",
+    "vazirmatn",
+    "antigravity",
+    "chat",
+    "right-to-left"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCustomEditor:antigravityPersian.markdownViewer"
+  ],
+  "scripts": {
+    "build": "node scripts/build-webview.js",
+    "package": "npm run build && npx @vscode/vsce package --no-dependencies"
+  },
+  "main": "./extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "antigravityPersian.markdownViewer",
+        "displayName": "Persian RTL Markdown Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.md"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "antigravityPersian.toggleRtl",
+        "title": "فارسی: فعال/غیرفعال کردن RTL و استایل‌ها",
+        "category": "Antigravity Persian"
+      },
+      {
+        "command": "antigravityPersian.reapply",
+        "title": "فارسی: اعمال مجدد استایل‌ها و فونت",
+        "category": "Antigravity Persian"
+      },
+      {
+        "command": "antigravityPersian.restart",
+        "title": "فارسی: راه‌اندازی مجدد سرویس",
+        "category": "Antigravity Persian"
+      },
+      {
+        "command": "antigravityPersian.status",
+        "title": "فارسی: نمایش وضعیت",
+        "category": "Antigravity Persian"
+      },
+      {
+        "command": "antigravityPersian.toggleHorizontalScroll",
+        "title": "فارسی: فعال/غیرفعال کردن اسکرول افقی چت‌ها",
+        "category": "Antigravity Persian"
+      },
+      {
+        "command": "antigravityPersian.toggleNotifications",
+        "title": "فارسی: فعال/غیرفعال کردن اعلان‌های دسکتاپ ایجنت",
+        "category": "Antigravity Persian"
+      },
+      {
+        "command": "antigravityPersian.openMarkdownViewer",
+        "title": "نمایش با Persian Markdown Viewer",
+        "icon": "$(book)",
+        "category": "Antigravity Persian"
+      },
+      {
+        "command": "antigravityPersian.openMarkdownSource",
+        "title": "ویرایش سورس Markdown",
+        "icon": "$(code)",
+        "category": "Antigravity Persian"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "antigravityPersian.openMarkdownViewer",
+          "when": "resourceExtname == .md && activeCustomEditorId != antigravityPersian.markdownViewer",
+          "group": "navigation"
+        },
+        {
+          "command": "antigravityPersian.openMarkdownSource",
+          "when": "resourceExtname == .md && activeCustomEditorId == antigravityPersian.markdownViewer",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Antigravity Persian & RTL",
+      "properties": {
+        "antigravityPersian.enableNotifications": {
+          "type": "boolean",
+          "default": true,
+          "description": "ارسال اعلان دسکتاپ (نوتیفیکیشن) از طریق notify-send در لینوکس هنگام پایان کار ایجنت یا انتظار برای پاسخ کاربر."
+        },
+        "antigravityPersian.enableNotificationSound": {
+          "type": "boolean",
+          "default": true,
+          "description": "پخش صدای ملایم هنگام ارسال اعلان پایان کار یا درخواست ورودی."
+        },
+        "antigravityPersian.enableRtl": {
+          "type": "boolean",
+          "default": true,
+          "description": "فعال‌سازی تشخیص خودکار جهت متون و راست‌به‌چپ (RTL) در چت و ورودی‌ها."
+        },
+        "antigravityPersian.enableVazirmatn": {
+          "type": "boolean",
+          "default": true,
+          "description": "استفاده از فونت زیبای وزیرمتن (Vazirmatn) برای نمایش تمامی حروف و کلمات فارسی."
+        },
+        "antigravityPersian.enableWorkbench": {
+          "type": "boolean",
+          "default": true,
+          "description": "اعمال فونت وزیرمتن به تمامی بخش‌های محیط IDE (فایل‌ها، تب‌ها، منوها، کامنت‌های ادیتور کد و نوتیفیکیشن‌ها)."
+        },
+        "antigravityPersian.customCss": {
+          "type": "string",
+          "default": "",
+          "description": "استایل‌های اختصاصی CSS برای شخصی‌سازی ظاهر چت یا محیط IDE (توسعه‌پذیری سریع)."
+        },
+        "antigravityPersian.customJs": {
+          "type": "string",
+          "default": "",
+          "description": "کدهای جاوااسکریپت اختصاصی برای تزریق به چت (توسعه رفتارهای سفارشی UI/UX)."
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "highlight.js": "^11.13.0",
+    "katex": "^0.19.4",
+    "markdown-it": "^15.2.2",
+    "mermaid": "^13.0.0"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2"
+  }
+}

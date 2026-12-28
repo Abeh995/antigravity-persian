@@ -1,0 +1,103 @@
+/* Persian & Vazirmatn Styles for Antigravity IDE Workbench */
+
+/* Apply Vazirmatn to general VS Code UI */
+body,
+.monaco-workbench,
+.part,
+.title,
+.label,
+.explorer-viewlet,
+.monaco-list,
+.monaco-list-row,
+.editor-group-container,
+.tabs-and-actions-container,
+.tab-label,
+.quick-input-widget,
+.notifications-to-center,
+.notifications-center,
+.notification-toast,
+.status-bar,
+.activitybar {
+  font-family: 'Vazirmatn', var(--vscode-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", sans-serif) !important;
+}
+
+/* Persian strings and comments in the Monaco code editor */
+.monaco-editor,
+.monaco-editor .view-lines,
+.monaco-editor .view-line,
+.monaco-editor .view-line > span,
+.monaco-editor .margin {
+  font-family: 'Vazirmatn', var(--vscode-editor-font-family, Consolas, 'Courier New', monospace) !important;
+}
+
+/* Ensure code editor retains its monospace metrics for LTR code */
+.monaco-editor .view-line > span:not([data-persian="true"]) {
+  font-feature-settings: "liga" 0;
+}
+
+/* --- 1. Toast Notifications & Notification Center RTL Support --- */
+.monaco-workbench .notification-toast.persian-rtl,
+.monaco-workbench .notification-list-item.persian-rtl,
+.monaco-workbench .notification-toast[dir="rtl"],
+.monaco-workbench .notification-list-item[dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: isolate !important;
+}
+
+.monaco-workbench .notification-toast.persian-rtl .notification-list-item-message,
+.monaco-workbench .notification-list-item.persian-rtl .notification-list-item-message,
+.monaco-workbench .notification-list-item-message.persian-rtl {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: isolate !important;
+  font-family: 'Vazirmatn', sans-serif !important;
+  line-height: 1.6 !important;
+}
+
+/* Fix notification icon placement in RTL */
+.monaco-workbench .notification-toast.persian-rtl .notification-list-item-icon,
+.monaco-workbench .notification-list-item.persian-rtl .notification-list-item-icon {
+  margin-left: 10px !important;
+  margin-right: 0 !important;
+}
+
+/* Fix notification action buttons in RTL */
+.monaco-workbench .notification-toast.persian-rtl .notification-list-item-buttons-container,
+.monaco-workbench .notification-list-item.persian-rtl .notification-list-item-buttons-container {
+  flex-direction: row-reverse !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+}
+
+/* --- 2. Monaco Editor Line-level RTL Support for .md and .txt --- */
+.monaco-editor .view-line[data-persian-rtl="true"] {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: isolate !important;
+  padding-right: var(--persian-minimap-offset, 24px) !important;
+  box-sizing: border-box !important;
+}
+
+.monaco-editor .view-line[data-persian-rtl="true"] > span {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: isolate !important;
+  font-family: 'Vazirmatn', var(--vscode-editor-font-family, Consolas, monospace) !important;
+}
+
+/* Preserve inline LTR tokens inside Persian editor lines */
+.monaco-editor .view-line[data-persian-rtl="true"] > span:not([data-persian="true"]) {
+  unicode-bidi: plaintext !important;
+}
+
+/* --- 3. Markdown Preview & Webview Support --- */
+.vscode-body.persian-rtl,
+.markdown-preview.persian-rtl,
+[data-vscode-theme-kind] .persian-rtl {
+  direction: rtl !important;
+  text-align: right !important;
+  font-family: 'Vazirmatn', var(--vscode-font-family, sans-serif) !important;
+}
+
+
